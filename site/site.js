@@ -2,7 +2,7 @@
 {
 // ---- Settings to fill in before launch ----
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGvkZtInxpwWAbOj';   // from Cloudflare > Turnstile (public key)
-const BOOKING_URL = '';          // Google Calendar appointment schedule link
+const BOOKING_URL = 'https://calendar.app.google/Nnd1B5ncs6eAFMmw8';          // Google Calendar appointment schedule link
 // -------------------------------------------
 
 // Hero chart: revenue rising while profit slips
