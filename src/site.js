@@ -68,11 +68,11 @@ if (f) {
     try {
       const r = await fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || 'failed');
+      if (!r.ok || !j.ok) throw new Error(j.error || (r.ok ? 'failed' : 'HTTP ' + r.status));
       showDone();
     } catch (err) {
       st.className = 'status err';
-      st.textContent = 'That did not go through. Please try again, or email neal@McAteeCFOAdvisory.com.';
+      st.textContent = 'That did not go through. Please try again, or email neal@McAteeCFOAdvisory.com.' + (err && err.message && err.message !== 'failed' ? ' (' + err.message + ')' : '');
       if (window.turnstile) window.turnstile.reset();
     } finally { btn.disabled = false; }
   });
