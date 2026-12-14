@@ -1,7 +1,7 @@
 {
   // McAtee CFO Advisory website: Cloudflare Worker with static assets.
   // Deployed by Workers Builds from GitHub (deploy command: npx wrangler deploy).
-  "name": "mcatee-cfo-advisory",
+  "name": "mcatee-cfo-advisory-website",
   "keep_vars": true,
   "main": "./worker.js",
   "compatibility_date": "2026-12-14",
