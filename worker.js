@@ -25,7 +25,11 @@ async function handle(request, env) {
   };
   if (!f.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return json({ ok: false, error: 'Please add your name and a valid email.' }, 400);
 
-  if (!env.TURNSTILE_SECRET) return json({ ok: false, error: 'not configured' }, 500);
+  if (!env.TURNSTILE_SECRET) {
+    // Temporary setup aid: list the setting NAMES (never values) this Worker can see.
+    const seen = Object.keys(env).filter(k => k !== 'ASSETS').join(', ') || 'none';
+    return json({ ok: false, error: `not configured; Worker sees: ${seen}` }, 500);
+  }
   const v = new FormData();
   v.append('secret', env.TURNSTILE_SECRET);
   v.append('response', clip(d['cf-turnstile-response'], 4096));
