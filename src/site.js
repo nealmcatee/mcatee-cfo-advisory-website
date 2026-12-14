@@ -1,7 +1,7 @@
 /* McAtee CFO Advisory site script: hero chart and review-request form. */
 {
 // ---- Settings to fill in before launch ----
-const TURNSTILE_SITE_KEY = '';   // from Cloudflare > Turnstile (public key)
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGvkZtInxpwWAbOj';   // from Cloudflare > Turnstile (public key)
 const BOOKING_URL = '';          // Google Calendar appointment schedule link
 // -------------------------------------------
 
