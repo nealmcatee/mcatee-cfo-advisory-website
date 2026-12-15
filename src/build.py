@@ -12,6 +12,7 @@ EMAIL = 'neal@McAteeCFOAdvisory.com'
 PHONE = '901-230-0912'
 BOOKING = 'https://calendar.app.google/Nnd1B5ncs6eAFMmw8'
 CAPSTMT = 'mcatee-cfo-advisory-capability-statement.pdf'
+CAPNAME = 'McAtee CFO Advisory - Capability Statement.pdf'   # filename people get when they save it
 
 import json as _json
 _ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "McAtee CFO Advisory",
@@ -290,7 +291,7 @@ about = f'''<section class="band stone"><div class="in bio">
     <p style="margin-top:20px">I started McAtee CFO Advisory after 15 years as an operating CFO and board member. Many owner-led businesses have a capable accounting team and a CPA they trust, but no one at the table focused on the decisions ahead. That&rsquo;s the seat I fill, alongside the professionals you already rely on.</p>
     <p>As CFO of WorthPoint I built the finance function, raised capital, refinanced debt and helped lead the company through its 2026 sale. Before that I spent years on the investing side, as a portfolio manager, hedge fund founder and Wall Street research analyst. I&rsquo;ve served on four boards, including two audit committees and one audit chair.</p>
     <p>I&rsquo;m a CFA charterholder with an MBA from Vanderbilt&rsquo;s Owen School (concentrations in both finance and accounting) and a degree in mathematics and economics from Rhodes College. I live in Birmingham, Alabama, and work with clients locally and nationwide.</p>
-    <div class="btns"><a class="btn" href="contact.html">Let&rsquo;s talk</a><a class="btn ghost" href="{CAPSTMT}" download>Download the capability statement (PDF)</a></div>
+    <div class="btns"><a class="btn" href="contact.html">Let&rsquo;s talk</a><a class="btn ghost" href="{CAPSTMT}" download="{CAPNAME}">Download the capability statement (PDF)</a></div>
   </div>
 </div></section>
 <section class="band"><div class="in">
@@ -387,7 +388,7 @@ contact = f'''<section class="band stone"><div class="in">
   <aside class="side">
     <div><h3>What to expect</h3><p>A conversation, not a sales pitch. We&rsquo;ll talk about your business and decide together whether working together makes sense.</p></div>
     <div><h3>Referring a client?</h3><p>CPAs, bankers, attorneys, fractional CFO firms and other advisors are welcome to call, email or use this form. <a href="partners.html">How I work with advisors</a></p></div>
-    <div><h3>Capability statement</h3><p>A one-page overview you can keep or forward.</p><a href="{CAPSTMT}" download>Download the PDF</a></div>
+    <div><h3>Capability statement</h3><p>A one-page overview you can keep or forward.</p><a href="{CAPSTMT}" download="{CAPNAME}">Download the PDF</a></div>
   </aside>
 </div></section>'''
 
@@ -414,7 +415,17 @@ collab_rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b 
 partners = f'''<section class="band stone"><div class="in">
   <h1>For advisors</h1>
   <p class="lede">A senior CFO you can introduce to your clients with confidence. I work alongside your client&rsquo;s existing advisors, respect established relationships and keep you informed.</p>
-  <div class="btns"><a class="btn" href="contact.html">Introduce a client</a><a class="btn ghost" href="{CAPSTMT}" download>Download the capability statement (PDF)</a></div>
+  <div class="btns"><a class="btn" href="contact.html">Introduce a client</a><a class="btn ghost" href="#capability-statement">Share my capability statement</a></div>
+</div></section>
+<section class="band" id="capability-statement"><div class="in share">
+  <div><h2>Introduce McAtee CFO Advisory to your clients</h2>
+  <p class="mute">If you have a client who could benefit from experienced CFO-level guidance, please feel free to share my one-page capability statement. It provides an overview of my services, experience and approach to working alongside existing professional advisors.</p>
+  <p class="fine">No sign-up needed. Download it, save it and forward it as you like.</p></div>
+  <div class="doc-card">
+    <svg class="pdf-ico" viewBox="0 0 48 60" aria-hidden="true"><path d="M4 2h28l14 14v40a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/><path d="M32 2v14h14" fill="none" stroke="var(--accent)" stroke-width="2.5"/><rect x="2" y="32" width="34" height="14" rx="2" fill="var(--accent)"/><text x="19" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="sans-serif">PDF</text></svg>
+    <div><b>McAtee CFO Advisory</b><span>One-page capability statement &middot; PDF</span>
+    <div class="btns"><a class="btn" href="{CAPSTMT}" download="{CAPNAME}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="margin-right:8px"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a><a class="btn ghost" href="{CAPSTMT}" target="_blank" rel="noopener">View</a></div></div>
+  </div>
 </div></section>
 <section class="band"><div class="in">
   <div class="sec-head"><h2>Working together to serve your clients</h2><p>McAtee CFO Advisory welcomes opportunities to collaborate with CPA firms, fractional CFO practices, outsourced accounting providers and other professional advisors.</p></div>
