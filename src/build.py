@@ -13,7 +13,7 @@ PHONE = '901-230-0912'
 BOOKING = 'https://calendar.app.google/Nnd1B5ncs6eAFMmw8'
 CAPSTMT = 'mcatee-cfo-advisory-capability-statement.pdf'
 # The contact form needs email delivery (Resend) configured in Cloudflare. Off = the three direct contact options only.
-CONTACT_FORM = os.environ.get('CONTACT_FORM', '1') == '1'
+CONTACT_FORM = os.environ.get('CONTACT_FORM', '0') == '1'
 CAPNAME = 'McAtee CFO Advisory - Capability Statement.pdf'   # filename people get when they save it
 
 import json as _json
@@ -45,7 +45,6 @@ def page(fname, title, desc, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="claude:search" content="A multi-page website for a fractional CFO advisory firm, with a home page, services, approach, about, a referral-partner page and a request-a-review form. Kentucky blue and warm tan, and a chart of revenue rising while profit falls. Also called a company website, firm site or professional services landing page.">
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}">
@@ -473,7 +472,7 @@ partners = f'''<section class="band stone"><div class="in">
 <section class="band"><div class="in">
   <div class="sec-head"><h2>How a referral works</h2></div>
   <div class="steps">
-    <div><span class="n">01</span><h3>Introduce us</h3><p>An email or a call is enough. Use the form, or reach me directly at {PHONE}.</p></div>
+    <div><span class="n">01</span><h3>Introduce us</h3><p>An email or a call is enough: <a href="mailto:{EMAIL}">{EMAIL}</a> or {PHONE}.{' You can also use the form on the contact page.' if CONTACT_FORM else ''}</p></div>
     <div><span class="n">02</span><h3>I listen first</h3><p>A complimentary introductory conversation with the owner, at no cost to them or to you.</p></div>
     <div><span class="n">03</span><h3>You stay informed</h3><p>With the client&rsquo;s permission, I&rsquo;ll let you know whether and how we&rsquo;re working together, and share what you need.</p></div>
     <div><span class="n">04</span><h3>Scopes stay clear</h3><p>Bookkeeping, accounting, tax and legal work stay with you or the client&rsquo;s existing advisors.</p></div>
