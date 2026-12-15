@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request an initial review | McAtee CFO Advisory</title>
+<title>Let’s Talk | McAtee CFO Advisory</title>
 <meta name="claude:search" content="A multi-page website for a fractional CFO advisory firm, with a home page, services, approach, about, a referral-partner page and a request-a-review form. Kentucky blue and warm tan, and a chart of revenue rising while profit falls. Also called a company website, firm site or professional services landing page.">
-<meta name="description" content="Request a 30-minute initial review with Neal McAtee, fractional CFO.">
+<meta name="description" content="Schedule a complimentary 30-minute introductory conversation with Neal McAtee, fractional CFO, or send an email or call.">
 <link rel="canonical" href="https://mcateecfoadvisory.com/contact">
-<meta property="og:title" content="Request an initial review | McAtee CFO Advisory">
-<meta property="og:description" content="Request a 30-minute initial review with Neal McAtee, fractional CFO.">
+<meta property="og:title" content="Let’s Talk | McAtee CFO Advisory">
+<meta property="og:description" content="Schedule a complimentary 30-minute introductory conversation with Neal McAtee, fractional CFO, or send an email or call.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mcateecfoadvisory.com/contact">
 <meta property="og:image" content="https://mcateecfoadvisory.com/og-image.png">
@@ -24,47 +24,55 @@
 <body>
 <header><div class="in">
   <a class="logo" href="index.html"><i aria-hidden="true"></i>McAtee CFO Advisory</a>
-  <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="situations.html">Situations</a><a href="approach.html">How we work</a><a href="about.html">About</a><a class="cta" href="contact.html" aria-current=page>Request an initial review</a></nav>
+  <nav aria-label="Main"><a href="services.html">Services</a><a href="situations.html">Situations</a><a href="case-studies.html">Case studies</a><a href="approach.html">How we work</a><a href="about.html">About</a><a href="partners.html">For advisors</a><a class="cta" href="contact.html" aria-current=page>Let&rsquo;s talk</a></nav>
 </div></header>
 <main>
-<section class="band stone"><div class="in contact">
+<section class="band stone"><div class="in">
+  <h1>Let&rsquo;s talk</h1>
+  <p class="lede"><b>Not sure exactly what you need? That&rsquo;s a good reason to talk.</b> Our initial conversation is an opportunity to discuss your business, understand your objectives and determine whether working together makes sense.</p>
+  <div class="ways">
+    <div><h3>Schedule a conversation</h3><p>Pick a time for a complimentary 30-minute introductory conversation.</p><a class="btn" href="https://calendar.app.google/Nnd1B5ncs6eAFMmw8" target="_blank" rel="noopener">Schedule a conversation</a></div>
+    <div><h3>Send an email</h3><p>Write whenever it suits you. I&rsquo;ll reply personally.</p><a class="btn ghost" href="mailto:neal@McAteeCFOAdvisory.com">neal@McAteeCFOAdvisory.com</a></div>
+    <div><h3>Call Neal</h3><p>If I can&rsquo;t pick up, leave a message and I&rsquo;ll call you back.</p><a class="btn ghost" href="tel:+19012300912">901-230-0912</a></div>
+  </div>
+</div></section>
+<section class="band"><div class="in contact">
   <div>
-    <h1>Request an initial review</h1>
-    <p class="lede">A 30-minute conversation about your business and what&rsquo;s on your mind. Tell me a little first, then pick a time that suits you.</p>
-    <form id="review" novalidate style="margin-top:28px">
+    <h2>Or send a short note</h2>
+    <p class="mute" style="margin-top:10px">Only your name and email are required. Share as much or as little as you like.</p>
+    <form id="review" novalidate style="margin-top:24px">
       <label>Your name<input id="name" name="name" autocomplete="name" required></label>
-      <label>Company<input id="company" name="company" autocomplete="organization"></label>
       <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label>Phone <span>(optional)</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
-      <label>Your role<select id="role" name="role"><option value="">Choose one</option><option>Owner or CEO</option><option>Family office</option><option>CPA, banker or advisor making a referral</option><option>Other</option></select></label>
-      <label>Annual revenue<select id="revenue" name="revenue"><option value="">Choose one</option><option>Under $2 million</option><option>$2 million to $10 million</option><option>$10 million to $25 million</option><option>$25 million to $50 million</option><option>Over $50 million</option><option>Family office</option></select></label>
-      <label class="full">What&rsquo;s on your mind?<textarea id="message" name="message" placeholder="For example: cash is tight even though sales are up, or we're thinking about buying out a partner."></textarea></label>
+      <label><span class="lt">Company <i>(optional)</i></span><input id="company" name="company" autocomplete="organization"></label>
+      <label><span class="lt">Phone <i>(optional)</i></span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label><span class="lt">Your role <i>(optional)</i></span><select id="role" name="role"><option value="">Choose one</option><option>Owner or CEO</option><option>Family office</option><option>CPA or accounting firm</option><option>Fractional CFO or outsourced accounting firm</option><option>Banker, attorney or other advisor</option><option>Other</option></select></label>
+      <label><span class="lt">Annual revenue <i>(optional)</i></span><select id="revenue" name="revenue"><option value="">Choose one</option><option>Under $2 million</option><option>$2 million to $10 million</option><option>$10 million to $25 million</option><option>$25 million to $50 million</option><option>Over $50 million</option><option>Family office</option><option>Prefer not to say</option></select></label>
+      <label class="full"><span class="lt">How might I help? <i>(optional)</i></span><textarea id="message" name="message" placeholder="A sentence or two is plenty. It&rsquo;s fine to say you&rsquo;re not sure yet."></textarea></label>
       <div class="hp" aria-hidden="true"><label>Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div id="ts" class="full"></div>
-      <div class="full"><button class="btn" type="submit">Continue to scheduling</button></div>
+      <div class="full"><button class="btn" type="submit">Schedule a conversation</button></div>
       <p id="status" class="status" role="status"></p>
     </form>
-    <div id="done" class="done" style="margin-top:28px" tabindex="-1">
-      <h2>Thank you. Now pick a time.</h2>
-      <p class="mute">Your note is on its way to Neal. Choose a 30-minute slot below, and you&rsquo;ll get a calendar confirmation by email.</p>
-      <div class="btns"><a class="btn" id="book" href="#" target="_blank" rel="noopener">Choose a time</a></div>
+    <div id="done" class="done" style="margin-top:24px" tabindex="-1">
+      <h2>Thank you. Your note is on its way.</h2>
+      <p class="mute">If you&rsquo;d like, pick a time for a complimentary 30-minute conversation below. Otherwise, I&rsquo;ll be in touch.</p>
+      <div class="btns"><a class="btn" id="book" href="https://calendar.app.google/Nnd1B5ncs6eAFMmw8" target="_blank" rel="noopener">Schedule a conversation</a></div>
       <p class="fine">Prefer email? Write to neal@McAteeCFOAdvisory.com.</p>
     </div>
   </div>
   <aside class="side">
     <div><h3>What to expect</h3><p>A conversation, not a sales pitch. We&rsquo;ll talk about your business and decide together whether working together makes sense.</p></div>
-    <div><h3>Email</h3><a href="mailto:neal@McAteeCFOAdvisory.com">neal@McAteeCFOAdvisory.com</a></div>
-    <div><h3>Phone</h3><a href="tel:+19012300912">901-230-0912</a></div>
-    <div><h3>Referring a client?</h3><p>CPAs, bankers and wealth advisors are welcome to use this form or call directly. I&rsquo;ll keep you in the loop.</p></div>
+    <div><h3>Referring a client?</h3><p>CPAs, bankers, attorneys, fractional CFO firms and other advisors are welcome to call, email or use this form. <a href="partners.html">How I work with advisors</a></p></div>
+    <div><h3>Capability statement</h3><p>A one-page overview you can keep or forward.</p><a href="mcatee-cfo-advisory-capability-statement.pdf" download>Download the PDF</a></div>
   </aside>
 </div></section>
 </main>
 <footer class="band"><div class="in">
-  <div><p class="q">Every business owner deserves the truth about their numbers.</p><p>Fractional CFO, interim CFO and advisory services for founder-led companies and family offices. Based in Birmingham, Alabama: in person within about an hour&rsquo;s drive, and by video anywhere.</p></div>
-  <div><h3>Pages</h3><a href="index.html">Home</a><a href="services.html">Services</a><a href="situations.html">Situations</a><a href="approach.html">How we work</a><a href="about.html">About</a><a href="partners.html">For CPAs, bankers and advisors</a><a href="contact.html">Request an initial review</a></div>
+  <div><p class="q">Every business owner deserves the truth about their numbers.</p><p>Fractional CFO, interim CFO and advisory services for owner-led businesses and family offices. Based in Birmingham, Alabama, serving clients locally and nationwide.</p></div>
+  <div><h3>Pages</h3><a href="index.html">Home</a><a href="services.html">Services</a><a href="situations.html">Situations</a><a href="case-studies.html">Case studies</a><a href="approach.html">How we work</a><a href="about.html">About</a><a href="partners.html">For advisors</a><a href="contact.html">Let&rsquo;s talk</a></div>
   <div><h3>Contact</h3><p>Neal McAtee, CFA</p><a href="mailto:neal@McAteeCFOAdvisory.com">neal@McAteeCFOAdvisory.com</a><a href="tel:+19012300912">901-230-0912</a><a href="https://www.linkedin.com/in/nealmcatee">LinkedIn</a></div>
 </div>
-<div class="legal"><span>&copy; 2026 McAtee CFO Advisory</span><span>Works alongside your bookkeeper and CPA. Does not provide audit, tax preparation or legal services.</span></div>
+<div class="legal"><span>&copy; 2026 McAtee CFO Advisory</span><span>Works alongside your accounting team, CPA and other advisors. Does not provide audit, tax preparation or legal services.</span></div>
 </footer>
 <script src="site.js"></script>
 </body>
