@@ -142,7 +142,7 @@ case_studies = f'''<section class="band stone"><div class="in">
 {CTA}'''
 
 # ------------------------------------------------------------------ home
-CREDS = [('15 years', 'as an operating CFO'), ('4 boards', 'governance and audit committee experience'), ('CFA', 'charterholder')]
+CREDS = [('15 years', 'operating CFO experience'), ('4 boards', 'governance and audit committee experience'), ('CFA', 'charterholder')]
 creds_html = ''.join(f'<div><b>{a}</b>{b}</div>' for a, b in CREDS)
 
 STEPS = [('Listen', 'I start with you, your business and your goals, and talk with your accounting team and CPA.'),
@@ -214,7 +214,7 @@ home = f'''<section class="band stone"><div class="in hero">
 </div></section>
 
 <section class="band"><div class="in">
-  <div class="sec-head"><div class="who-row"><img class="face" src="neal-mcatee-sq.jpg" alt="Neal McAtee, CFA" width="120" height="120"><h2>An experienced CFO who listens first</h2></div><p>Fifteen years as an operating CFO, service on four boards, and earlier years spent investing in and analyzing companies. That mix lets me see your business the way an owner, a lender and a buyer each will, and keep the advice practical.</p></div>
+  <div class="sec-head"><div class="who-row"><img class="face" src="neal-mcatee-sq.jpg" alt="Neal McAtee, CFA" width="120" height="120"><h2>An experienced CFO who listens first</h2></div><p>Fifteen years of operating CFO experience, service on four boards, and an extensive background in investment management, company analysis and corporate transactions. That mix lets me see your business the way an owner, a lender and a buyer each will, and keep the advice practical.</p></div>
   <div class="creds">{creds_html}</div>
   <div class="btns"><a class="btn ghost" href="about.html">About Neal</a></div>
 </div></section>
@@ -271,7 +271,7 @@ services = f'''<section class="band stone"><div class="in">
 # ------------------------------------------------------------------ about
 TL = [
  ('2026 &ndash; now', 'McAtee CFO Advisory, Founder &amp; Fractional CFO', 'Fractional CFO, interim CFO and advisory services for owner-led businesses and family offices.'),
- ('2011 &ndash; 2026', 'WorthPoint Corporation, CFO and Board Member', 'CFO and audit committee member of a subscription information company through its January 2026 sale. 4x recurring revenue growth, a close cut from 30+ days to under 5, three refinancings, acquisitions and dispositions, and finance, HR and payroll built as headcount tripled. Director since 2009.'),
+ ('2011 &ndash; 2026', 'WorthPoint Corporation, CFO and Board Member', 'CFO and audit committee member of a subscription information company through its January 2026 sale. 4x recurring revenue growth, a close cut from 30+ days to under 5, three refinancings, acquisitions and dispositions, and finance, HR and payroll built as headcount grew more than fourfold. Director since 2009.'),
  ('2009 &ndash; 2018', 'Reliant Investment Management, Portfolio Manager', 'Co-managed a $150M core equity portfolio and served on the strategy team for a $600M fixed income portfolio.'),
  ('2004 &ndash; 2016', 'Red Rock Partners, Co-Founder &amp; Managing Member', 'Founded and ran a long/short equity hedge fund, overseeing investments, fund administration, compliance and annual audits.'),
  ('1996 &ndash; 2004', 'Morgan Keegan &amp; Co., Managing Director, Equity Research', 'Oil services and distributed power analyst and co-research director. Five-time Wall Street Journal All-Star and Forbes Top Analyst.'),
