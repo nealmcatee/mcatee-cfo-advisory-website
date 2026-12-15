@@ -1,3 +1,7 @@
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/schibsted-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/schibsted-grotesk-700.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-800.woff2) format("woff2")}
 /* McAtee CFO Advisory.
    Ink, warm stone, white, one brand accent; brick red marks losses only. Schibsted Grotesk throughout. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#171513);--stone:light-dark(#f2efea,#221f1c);--ground:light-dark(#e7e4df,#1d1a17);--ink:light-dark(#141210,#f1eee9);--mute:light-dark(#5a554f,#b5aea5);--rule:light-dark(#d8d3cc,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--band:#141210;--onband:#f1eee9;--accent:light-dark(#141210,#f1eee9);--cta:var(--brick);--oncta:light-dark(#fff,#141210)}
@@ -247,3 +251,6 @@ label .lt i{font-style:normal;font-weight:400;color:var(--mute)}
 .doc-card .btns{margin-top:18px}
 @media(max-width:860px){.share{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.doc-card{flex-direction:column}}
+.notice{margin-top:14px;font-size:15px;color:var(--mute);border-left:3px solid var(--rule);padding:6px 0 6px 14px;max-width:44em}
+.notice a{color:inherit;font-weight:700}
+.prose h2{font-size:24px;margin:34px 0 10px}.prose p,.prose li{color:var(--mute);max-width:46em}.prose p+p{margin-top:12px}.prose ul{margin-top:8px}

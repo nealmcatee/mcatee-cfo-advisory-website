@@ -34,12 +34,14 @@ async function handle(request, env) {
   const tj = await tr.json();
   if (!tj.success) return json({ ok: false, error: 'Security check failed. Please try again.' }, 403);
 
-  if (env.RESEND_API_KEY && env.NOTIFY_FROM) {
-    const text = `New initial review request from the website\n\nName: ${f.name}\nCompany: ${f.company}\nRole: ${f.role}\nEmail: ${f.email}\nPhone: ${f.phone}\nAnnual revenue: ${f.revenue}\n\nWhat's on their mind:\n${f.message}\n`;
+  // Without email delivery the note would go nowhere, so say so and let the page offer email instead.
+  if (!env.RESEND_API_KEY || !env.NOTIFY_FROM) return json({ ok: false, error: 'mail not configured' }, 503);
+  {
+    const text = `New note from the McAtee CFO Advisory website\n\nName: ${f.name}\nCompany: ${f.company}\nRole: ${f.role}\nEmail: ${f.email}\nPhone: ${f.phone}\nAnnual revenue: ${f.revenue}\n\nHow might I help:\n${f.message}\n`;
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.NOTIFY_FROM, to: [env.NOTIFY_TO || 'neal@McAteeCFOAdvisory.com'], reply_to: f.email, subject: `Initial review request: ${f.name}${f.company ? ' (' + f.company + ')' : ''}`, text }),
+      body: JSON.stringify({ from: env.NOTIFY_FROM, to: [env.NOTIFY_TO || 'neal@McAteeCFOAdvisory.com'], reply_to: f.email, subject: `Website note: ${f.name}${f.company ? ' (' + f.company + ')' : ''}`, text }),
     });
     if (!r.ok) return json({ ok: false, error: 'mail' }, 502);
   }

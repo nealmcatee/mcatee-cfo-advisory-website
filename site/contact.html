@@ -16,9 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,6 +39,7 @@
   <div>
     <h2>Or send a short note</h2>
     <p class="mute" style="margin-top:10px">Only your name and email are required. Share as much or as little as you like.</p>
+    <p class="notice">Please do not include confidential financial information, account numbers, financial statements or other sensitive business information in this form. We can arrange a secure method for exchanging information if appropriate. Your note is sent to Neal by email and is not used for marketing. See the <a href="privacy.html">privacy policy</a>.</p>
     <form id="review" novalidate style="margin-top:24px">
       <label>Your name<input id="name" name="name" autocomplete="name" required></label>
       <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
@@ -72,7 +72,7 @@
   <div><h3>Pages</h3><a href="index.html">Home</a><a href="services.html">Services</a><a href="situations.html">Situations</a><a href="case-studies.html">Case studies</a><a href="approach.html">How we work</a><a href="about.html">About</a><a href="partners.html">For advisors</a><a href="contact.html">Let&rsquo;s talk</a></div>
   <div><h3>Contact</h3><p>Neal McAtee, CFA</p><a href="mailto:neal@McAteeCFOAdvisory.com">neal@McAteeCFOAdvisory.com</a><a href="tel:+19012300912">901-230-0912</a><a href="https://www.linkedin.com/in/nealmcatee">LinkedIn</a></div>
 </div>
-<div class="legal"><span>&copy; 2026 McAtee CFO Advisory</span><span>Works alongside your accounting team, CPA and other advisors. Does not provide audit, tax preparation or legal services.</span></div>
+<div class="legal"><span>&copy; 2026 McAtee CFO Advisory &middot; <a href="privacy.html" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Works alongside your accounting team, CPA and other advisors. Does not provide audit, tax preparation or legal services.</span></div>
 </footer>
 <script src="site.js"></script>
 </body>

@@ -12,6 +12,8 @@ EMAIL = 'neal@McAteeCFOAdvisory.com'
 PHONE = '901-230-0912'
 BOOKING = 'https://calendar.app.google/Nnd1B5ncs6eAFMmw8'
 CAPSTMT = 'mcatee-cfo-advisory-capability-statement.pdf'
+# The contact form needs email delivery (Resend) configured in Cloudflare. Off = the three direct contact options only.
+CONTACT_FORM = os.environ.get('CONTACT_FORM', '1') == '1'
 CAPNAME = 'McAtee CFO Advisory - Capability Statement.pdf'   # filename people get when they save it
 
 import json as _json
@@ -55,9 +57,8 @@ def page(fname, title, desc, body):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 {JSONLD.get(fname, "")}</head>
 <body>
@@ -73,7 +74,7 @@ def page(fname, title, desc, body):
   <div><h3>Pages</h3><a href="index.html">Home</a>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="contact.html">Let&rsquo;s talk</a></div>
   <div><h3>Contact</h3><p>Neal McAtee, CFA</p><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+19012300912">{PHONE}</a><a href="https://www.linkedin.com/in/nealmcatee">LinkedIn</a></div>
 </div>
-<div class="legal"><span>&copy; 2026 McAtee CFO Advisory</span><span>Works alongside your accounting team, CPA and other advisors. Does not provide audit, tax preparation or legal services.</span></div>
+<div class="legal"><span>&copy; 2026 McAtee CFO Advisory &middot; <a href="privacy.html" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Works alongside your accounting team, CPA and other advisors. Does not provide audit, tax preparation or legal services.</span></div>
 </footer>
 <script src="site.js"></script>
 </body>
@@ -352,19 +353,11 @@ approach = f'''<section class="band stone"><div class="in">
 # ------------------------------------------------------------------ contact
 REV = ['Under $2 million', '$2 million to $10 million', '$10 million to $25 million', '$25 million to $50 million', 'Over $50 million', 'Family office', 'Prefer not to say']
 ROLES = ['Owner or CEO', 'Family office', 'CPA or accounting firm', 'Fractional CFO or outsourced accounting firm', 'Banker, attorney or other advisor', 'Other']
-contact = f'''<section class="band stone"><div class="in">
-  <h1>Let&rsquo;s talk</h1>
-  <p class="lede"><b>Not sure exactly what you need? That&rsquo;s a good reason to talk.</b> Our initial conversation is an opportunity to discuss your business, understand your objectives and determine whether working together makes sense.</p>
-  <div class="ways">
-    <div><h3>Schedule a conversation</h3><p>Pick a time for a complimentary 30-minute introductory conversation.</p><a class="btn" href="{BOOKING}" target="_blank" rel="noopener">Schedule a conversation</a></div>
-    <div><h3>Send an email</h3><p>Write whenever it suits you. I&rsquo;ll reply personally.</p><a class="btn ghost" href="mailto:{EMAIL}">{EMAIL}</a></div>
-    <div><h3>Call Neal</h3><p>If I can&rsquo;t pick up, leave a message and I&rsquo;ll call you back.</p><a class="btn ghost" href="tel:+19012300912">{PHONE}</a></div>
-  </div>
-</div></section>
-<section class="band"><div class="in contact">
+FORM_SECTION = f'''<section class="band"><div class="in contact">
   <div>
     <h2>Or send a short note</h2>
     <p class="mute" style="margin-top:10px">Only your name and email are required. Share as much or as little as you like.</p>
+    <p class="notice">Please do not include confidential financial information, account numbers, financial statements or other sensitive business information in this form. We can arrange a secure method for exchanging information if appropriate. Your note is sent to Neal by email and is not used for marketing. See the <a href="privacy.html">privacy policy</a>.</p>
     <form id="review" novalidate style="margin-top:24px">
       <label>Your name<input id="name" name="name" autocomplete="name" required></label>
       <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
@@ -390,6 +383,40 @@ contact = f'''<section class="band stone"><div class="in">
     <div><h3>Referring a client?</h3><p>CPAs, bankers, attorneys, fractional CFO firms and other advisors are welcome to call, email or use this form. <a href="partners.html">How I work with advisors</a></p></div>
     <div><h3>Capability statement</h3><p>A one-page overview you can keep or forward.</p><a href="{CAPSTMT}" download="{CAPNAME}">Download the PDF</a></div>
   </aside>
+</div></section>''' if CONTACT_FORM else ''
+contact = f'''<section class="band stone"><div class="in">
+  <h1>Let&rsquo;s talk</h1>
+  <p class="lede"><b>Not sure exactly what you need? That&rsquo;s a good reason to talk.</b> Our initial conversation is an opportunity to discuss your business, understand your objectives and determine whether working together makes sense.</p>
+  <div class="ways">
+    <div><h3>Schedule a conversation</h3><p>Pick a time for a complimentary 30-minute introductory conversation.</p><a class="btn" href="{BOOKING}" target="_blank" rel="noopener">Schedule a conversation</a></div>
+    <div><h3>Send an email</h3><p>Write whenever it suits you. I&rsquo;ll reply personally.</p><a class="btn ghost" href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><h3>Call Neal</h3><p>If I can&rsquo;t pick up, leave a message and I&rsquo;ll call you back.</p><a class="btn ghost" href="tel:+19012300912">{PHONE}</a></div>
+  </div>
+</div></section>
+{FORM_SECTION}'''
+
+
+# ------------------------------------------------------------------ privacy
+_form_priv = """<h2>If you use the contact form</h2>
+  <p>The form asks for your name and email address. Company, phone, role, annual revenue and a short message are optional. When you send it, the information passes through this website&rsquo;s hosting service (Cloudflare) and is delivered to Neal by email through an email delivery service (Resend). The website does not keep its own database of submissions. Messages are kept in Neal&rsquo;s business email like any other correspondence.</p>
+  <p>To screen out spam, the form uses Cloudflare Turnstile, which checks that a person, not an automated program, is sending the form. Cloudflare describes how Turnstile handles information in its own privacy policy.</p>""" if CONTACT_FORM else ''
+privacy = f'''<section class="band stone"><div class="in">
+  <h1>Privacy policy</h1>
+  <p class="lede">How this website handles information about you. Last updated December 15, 2026.</p>
+</div></section>
+<section class="band"><div class="in prose">
+  <p>McAtee CFO Advisory (&ldquo;I&rdquo;, &ldquo;me&rdquo;) operates mcateecfoadvisory.com. This site is designed to collect as little information as possible. It does not sell, rent or share personal information for marketing, and it does not use advertising or tracking cookies.</p>
+  {_form_priv}
+  <h2>If you schedule a conversation</h2>
+  <p>The &ldquo;Schedule a conversation&rdquo; buttons open Neal&rsquo;s Google Calendar booking page. The information you enter there, such as your name and email address, is collected by Google and handled under Google&rsquo;s privacy policy. Neal receives it as a calendar booking.</p>
+  <h2>If you email or call</h2>
+  <p>Email and phone calls are handled like any other business correspondence and kept only as long as useful for that purpose.</p>
+  <h2>Website analytics and cookies</h2>
+  <p>The site may use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies or identify individual visitors. Like any website, the hosting service also processes basic technical information, such as IP addresses, to deliver pages and protect the site from abuse.</p>
+  <h2>Confidential information</h2>
+  <p>Please do not send confidential financial information, account numbers or financial statements through the contact form or ordinary email. If we decide to work together, we can arrange a secure method for exchanging information.</p>
+  <h2>Your choices and questions</h2>
+  <p>You can ask what information I have from your contact with me, or ask me to delete it, by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. If this policy changes, the updated version will be posted on this page.</p>
 </div></section>'''
 
 # ------------------------------------------------------------------ for advisors
@@ -536,6 +563,7 @@ PAGES = [
  *[(d['slug'] + '.html', d['title'], d['desc'], svc_page(d)) for d in SERVICE_PAGES],
  *[(d['slug'] + '.html', d['title'], d['desc'], sit_page(d)) for d in SITUATIONS],
  *[(c['slug'] + '.html', c['pagetitle'], c['desc'], case_page(c)) for c in CASE_STUDIES if c.get('detail')],
+ ('privacy.html', 'Privacy Policy | McAtee CFO Advisory', 'How the McAtee CFO Advisory website handles information: the contact form, scheduling, email and analytics.', privacy),
  ('contact.html', 'Let’s Talk | McAtee CFO Advisory', 'Schedule a complimentary 30-minute introductory conversation with Neal McAtee, fractional CFO, or send an email or call.', contact),
 ]
 
@@ -553,6 +581,8 @@ if __name__ == '__main__':
     open(os.path.join(OUT, '_redirects'), 'w').write(REDIRECTS)
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{DOMAIN}/{"" if fn == "index.html" else fn.replace(".html", "")}</loc></url>' for fn, *_ in PAGES) + '</urlset>\n')
+    shutil.copytree(os.path.join(HERE, 'fonts'), os.path.join(OUT, 'fonts'), dirs_exist_ok=True)
+    shutil.copy(os.path.join(HERE, '_headers'), os.path.join(OUT, '_headers'))
     for f in ('styles.css', 'site.js', 'neal-mcatee.jpg', 'neal-mcatee-sq.jpg', 'og-image.png', CAPSTMT):
         shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
     stale = os.path.join(OUT, 'monthly-cfo-partner.html')
