@@ -9,9 +9,12 @@ Static site for McAteeCFOAdvisory.com, served by a Cloudflare Worker with static
 - `wrangler.jsonc` – Worker config (assets dir `./site`, 404 page, trailing-slash handling).
 
 ## Editing
-1. Edit files in `src/`.
-2. `cd src && python3 build.py` (rebuilds `site/`, sitemap.xml, robots.txt).
-3. Commit and push to `main`. Cloudflare redeploys in about a minute.
+See `CLAUDE.md` for the approved positioning, facts, case study rules and maintenance schedule.
+1. Create a branch (never commit straight to `main`; only `main` publishes to the live domain).
+2. Edit files in `src/`, then `cd src && python3 build.py` (rebuilds `site/`, sitemap.xml, robots.txt, _redirects, _headers).
+3. Push the branch. Cloudflare builds a private preview (Cloudflare Access protected, and `noindex` via `_headers`).
+4. Open a pull request; merge to `main` only after Neal approves. Cloudflare redeploys in about a minute.
+5. To undo a bad deploy: Cloudflare > the Worker > Deployments > Rollback, then revert the commit.
 
 ## Cloudflare setup (one time)
 1. Workers & Pages → Create → Import a repository → connect GitHub and allow the Cloudflare app on this repo.
@@ -21,5 +24,6 @@ Static site for McAteeCFOAdvisory.com, served by a Cloudflare Worker with static
 5. Redirect McAteeAdvisory.com → https://mcateecfoadvisory.com (Rules → Redirect Rules on that zone).
 6. Turn on Web Analytics.
 
-## Still to fill in
-- `src/site.js`: `TURNSTILE_SITE_KEY` and `BOOKING_URL` (Google Calendar booking page). Until set, the button falls back to email.
+## Status
+- Turnstile site key and Google Calendar booking link are set in `src/site.js`.
+- Contact form is hidden until `RESEND_API_KEY` and `NOTIFY_FROM` are set and tested; rebuild with `CONTACT_FORM=1` to show it.
